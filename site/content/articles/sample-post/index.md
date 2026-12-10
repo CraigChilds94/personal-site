@@ -1,5 +1,5 @@
 ---
-title: "Hello, blog"
+title: "A sample post"
 date: 2026-12-10
 description: "A sample post showing everything an on-site post can do: images, video, code and its own art direction."
 tags: [Meta]

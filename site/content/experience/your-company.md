@@ -3,7 +3,7 @@
 # Everything under "What I'd bring" comes from data/resume.yaml and the Shopify and Analog Republic
 # timelines, so keep it in step with those. See archetypes/experience.md for every field.
 title: "Your company here"
-description: "The next chapter of my journey doesn't have a company name yet. Here's what I'd bring to it, from more than 12 years building for the web, including 5+ years at Shopify and the past 3 years working with AI agents."
+description: "What I'd bring to your team: 12+ years building for the web, 5+ years at Shopify on the Shop app, and 3 years working with AI agents."
 draft: false
 placeholder: true
 

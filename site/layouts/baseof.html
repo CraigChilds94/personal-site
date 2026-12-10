@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ $.Site.Language.Lang }}">
+<html lang="{{ site.Language.Locale }}">
 
 <head>
   {{- /* baseURL is "/", so absolute URLs are built from params.Url rather than .Permalink */ -}}
@@ -13,6 +13,15 @@
     {{- $title = printf "%s - %s" .Title $.Site.Params.Author -}}
   {{- end -}}
   {{- $description := .Description | default $.Site.Params.Description }}
+  {{- /* Articles share as articles, with their hero as the preview image when it's one social sites
+         can show (not SVG); everything else uses the site-wide card */ -}}
+  {{- $isArticle := and (eq .Section "articles") .IsPage -}}
+  {{- $ogImage := "/media/og-image.png" -}}
+  {{- with and $isArticle .Params.hero -}}
+    {{- $path := . -}}
+    {{- with $.Resources.Get . }}{{ $path = .RelPermalink }}{{ end -}}
+    {{- if not (strings.HasSuffix (lower $path) ".svg") }}{{ $ogImage = $path }}{{ end -}}
+  {{- end }}
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,7 +38,7 @@
   {{- end }}
 
   <!-- This tells the search engines whether to follow all of the links on your site. If you only want them to track your homepage, replace content="all,follow" with content="index,follow" -->
-  <meta name="robots" content="{{ if $is404 }}noindex{{ else }}all, follow{{ end }}" />
+  <meta name="robots" content="{{ if or $is404 .Params.noindex }}noindex{{ else }}all, follow{{ end }}" />
 
   <link
     href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap"
@@ -53,34 +62,41 @@
   <!-- Social Media stuff. This all makes your links look much nicer and more shareable on Facebook and Twitter -->
   <!-- Facebook meta links - OG stands for OpenGraph by the way! -->
   <meta property="og:locale" content="en_GB" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}" />
+  {{- if $isArticle }}
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+  <meta property="article:author" content="{{ $siteUrl }}/" />
+  {{- end }}
   <meta property="og:title" content="{{ $title }}" />
   <meta property="og:description" content="{{ $description }}" />
   <meta property="og:url" content="{{ if $is404 }}{{ $siteUrl }}/{{ else }}{{ $canonical }}{{ end }}" />
   <meta property="og:site_name" content="{{ $.Site.Title }}" />
-  <meta property="og:image" content="{{ $.Site.Params.Url }}/media/og-image.png" />
+  <meta property="og:image" content="{{ $siteUrl }}{{ $ogImage }}" />
+  {{- if eq $ogImage "/media/og-image.png" }}
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Craig Childs, Senior Full-Stack Developer" />
+  {{- end }}
 
   <!-- Twitter meta links -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:description" content="{{ $description }}" />
   <meta name="twitter:title" content="{{ $title }}" />
-  <meta name="twitter:image" content="{{ $.Site.Params.Url }}/media/og-image.png" />
+  <meta name="twitter:image" content="{{ $siteUrl }}{{ $ogImage }}" />
 
   <base href="{{ if getenv "CONTEXT" }}{{ cond (eq "production" (getenv "CONTEXT")) (getenv "URL") (getenv "DEPLOY_PRIME_URL") }}{{ else }}{{ $.Site.BaseURL }}{{ end }}">
   <title>{{ $title }}</title>
   {{- if .IsHome }}
   {{ partial "structured-data.html" . }}
+  {{- else if $isArticle }}
+  {{ partial "article-data.html" (dict "page" . "image" (printf "%s%s" $siteUrl $ogImage)) }}
   {{- end }}
-  <script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 
   {{ $stylesheet := hugo.Data.webpack.main }}
   {{ with $stylesheet.css }}
     <link href="{{ relURL . }}" rel="stylesheet">
   {{ end }}
-  {{- /* Pages add their own styles after the site's, so theirs win: see blog/page.html */}}
+  {{- /* Pages add their own styles after the site's, so theirs win: see articles/page.html */}}
   {{ block "head" . }}{{ end }}
 
   <script>
@@ -108,14 +124,17 @@
   {{ end }}
 
   <script>
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", user => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
+    // Netlify Identity invite and recovery emails link here with a token in the hash. Only then
+    // load the widget, which finishes signing in and sends the editor on to the CMS.
+    if (/(invite|recovery|confirmation|email_change)_token=|access_token=/.test(location.hash)) {
+      var identity = document.createElement("script");
+      identity.src = "https://identity.netlify.com/v1/netlify-identity-widget.js";
+      identity.onload = function() {
+        window.netlifyIdentity.on("login", function() {
+          document.location.href = "/admin/";
+        });
+      };
+      document.head.appendChild(identity);
     }
   </script>
 </body>

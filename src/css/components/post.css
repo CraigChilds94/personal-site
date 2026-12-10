@@ -1,5 +1,5 @@
 /*
- * On-site posts (layouts/blog/page.html): a readable column, with figures, video and code
+ * On-site posts (layouts/articles/page.html): a readable column, with figures, video and code
  * allowed to run wider. A post's own style.css loads after this and can override any of it.
  */
 @layer components {
