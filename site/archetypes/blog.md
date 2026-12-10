@@ -17,6 +17,8 @@
 #   images       ![alt](photo.jpg) from the bundle, or {{< figure src="photo.jpg" caption="..." >}}
 #   video        {{< youtube ID >}}, {{< vimeo ID >}}, or {{< video src="clip.mp4" caption="..." >}}
 #   code         ```go {title="main.go" hl_lines=[3]}
+#   diagrams     {{< diagram src="architecture.svg" caption="..." >}}: an SVG drawn with the dg-*
+#                classes (see content/blog/hello-blog/architecture.svg) so it takes the page's colours
 #   art          a style.css beside index.md is inlined after the site's CSS; scope it with
 #                [data-post="<slug>"]. Raw HTML is allowed in the body.
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"

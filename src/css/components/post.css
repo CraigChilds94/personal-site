@@ -13,7 +13,7 @@
     max-width: var(--post-measure);
   }
 
-  .post-body > :is(figure, .code-block, video, iframe, div:has(> iframe), table) {
+  .post-body > :is(figure, .code-block, video, iframe, div:has(> iframe), table, .diagram) {
     max-width: 56rem;
   }
 
@@ -131,6 +131,68 @@
 
     @variant md {
       padding-top: clamp(10rem, 30vh, 18rem);
+    }
+  }
+}
+
+/*
+ * Diagrams ({{< diagram >}}): inline SVG drawn with these classes, so they pick up the page's
+ * palette. .dg-node is a box (add .is-accent to highlight one), .dg-title / .dg-label its text,
+ * .dg-edge an arrow; edges carry a slow dashed flow unless motion is reduced.
+ */
+@layer components {
+  .diagram-scroll {
+    @apply overflow-x-auto rounded-2xl border border-line bg-ink-surface p-4 sm:p-6;
+  }
+
+  .diagram svg {
+    display: block;
+    width: 100%;
+    min-width: 40rem;
+    height: auto;
+  }
+
+  .dg-node rect {
+    fill: var(--color-ink-raised);
+    stroke: var(--color-line);
+    stroke-width: 1.5;
+  }
+
+  .dg-node.is-accent rect {
+    fill: color-mix(in srgb, var(--color-accent) 10%, var(--color-ink-raised));
+    stroke: var(--color-accent);
+  }
+
+  .dg-title {
+    fill: var(--color-fg);
+    font: 600 15px var(--font-sans);
+  }
+
+  .dg-label {
+    fill: var(--color-fg-subtle);
+    font: 12px var(--font-sans);
+  }
+
+  .dg-edge {
+    fill: none;
+    stroke: var(--color-fg-subtle);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+  }
+
+  .dg-arrow {
+    fill: var(--color-fg-subtle);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dg-edge {
+      animation: dg-flow 1.2s linear infinite;
+    }
+  }
+
+  @keyframes dg-flow {
+    to {
+      stroke-dashoffset: -9;
     }
   }
 }

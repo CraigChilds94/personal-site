@@ -18,6 +18,12 @@ Drop an image beside `index.md` and reference it by name:
 
 {{< figure src="sketch.svg" alt="The same sketch, with a caption" caption="Or use the `figure` shortcode for a caption." >}}
 
+## Diagrams
+
+Draw an SVG with the `dg-*` classes, drop it beside `index.md`, and it picks up the page's colours, including this post's warmer accent:
+
+{{< diagram src="architecture.svg" caption="An example architecture: requests flow from the reader, through the edge, to a Go API and its stores." >}}
+
 ## Video
 
 {{< youtube dQw4w9WgXcQ >}}
