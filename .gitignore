@@ -3,6 +3,7 @@
 node_modules/
 dist/
 site/data/webpack.json
+site/data/gitdates.json
 *.log
 
 .hugo_build.lock

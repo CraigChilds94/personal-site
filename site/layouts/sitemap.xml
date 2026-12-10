@@ -2,9 +2,27 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range where .Pages "Sitemap.Disable" "ne" true }}
+  {{- $page := . }}
   {{- with .RelPermalink }}
+  {{- /* The page's last commit, moved later by commits to the data files (`lastmodData`) or
+         pages (`lastmodPages`) it shows */ -}}
+  {{- $lastmod := $page.Lastmod -}}
+  {{- with $page.Params.lastmodData -}}
+    {{- range . -}}
+      {{- with index (hugo.Data.gitdates | default dict) . -}}
+        {{- $date := time.AsTime . -}}
+        {{- if $date.After $lastmod }}{{ $lastmod = $date }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end }}
+  {{- range $page.Params.lastmodPages -}}
+    {{- with site.GetPage . }}{{ if .Lastmod.After $lastmod }}{{ $lastmod = .Lastmod }}{{ end }}{{ end -}}
+  {{- end }}
   <url>
-    <loc>{{ $.Site.Params.Url }}{{ . }}</loc>
+    <loc>{{ site.Params.Url }}{{ . }}</loc>
+    {{- if not $lastmod.IsZero }}
+    <lastmod>{{ $lastmod.Format "2006-01-02T15:04:05Z07:00" }}</lastmod>
+    {{- end }}
   </url>
   {{- end }}
   {{- end }}

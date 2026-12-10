@@ -7,6 +7,9 @@ title = "Craig Childs - Senior Full-Stack Developer"
 # https://gohugo.io/getting-started/configuration/#toml-configuration
 disableKinds = ["rss", "taxonomy", "term"]
 
+# Page dates (Lastmod) come from each file's last commit; the sitemap and article schema use them
+enableGitInfo = true
+
 [params]
   Author = "Craig Childs"
   Description = "Craig Childs is a remote Senior Full-Stack Developer in the UK with 12+ years' experience, including 5+ years at Shopify, building with Rails, React and Go."

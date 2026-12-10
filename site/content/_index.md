@@ -1,4 +1,8 @@
 ---
+# Built mostly from these data files and the latest articles, so changes to them date the page too
+# (see layouts/sitemap.xml)
+lastmodData: [experiences, stats, tools]
+lastmodPages: [/articles]
 avatar: /media/profile.jpeg
 eyebrow: "Senior Full-Stack Developer · Ex-Shopify"
 # The headline reads "<before> <phrase> <after>"; the phrase rotates through this list
