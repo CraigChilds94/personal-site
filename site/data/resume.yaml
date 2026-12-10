@@ -26,15 +26,22 @@ experience:
     company: Shopify
     dates: 2021 – 2026
     description:
-      - "At Shopify I worked with incredible teams on the Shop app, Shopify's leading marketplace app. In my 5+ years there I oversaw and took the lead on multiple projects and technical designs across all of the teams I worked on."
-      - "Alongside this I mentored and onboarded new team members, took part in interview processes and maintained on-call and deployment captain responsibilities."
-    highlights_intro: "Some areas I worked on include:"
+      - "At Shopify I worked on Shop, Shopify's leading marketplace app, across the Reviews, Shop Pay, Growth and Tracking teams. Over more than five years I built and scaled distributed systems serving millions of users and billions of records."
+      - "I took strong ownership of features and projects from end to end: technical design, alignment with design and product, scoping the work into GitHub issues, data-led rollout and experiment plans, and the monitoring and resiliency needed to support them afterwards."
+      - "I maintained a high bar for quality, holding code reviews to a clear standard, documenting our conventions and practices, introducing new code patterns and paying down tech debt by removing unused code and improving the performance of slow areas. Alongside this I mentored peers, onboarded new team members, took part in interviews and kept up on-call and deployment captain responsibilities."
+    highlights_intro: "Highlights include:"
     highlights:
-      - "Building the reviews functionality into the app from the ground up as part of the team, scaling from 0 to hundreds of millions of product reviews"
-      - "The Tracking features within the app"
-      - "Growth and general marketplace features such as cart and checkout experiments"
-      - "Resiliency and monitoring for the teams I worked on"
-      - "Agentic pipelines to generate content and organise products within the app"
+      - "Building the reviews functionality into the app from the ground up as part of the team, scaling from 0 to hundreds of millions of product reviews, then leading a few significant projects on the team and taking strong ownership of Reviews across Shop and Shopify"
+      - "Leading the design, architecture and build of integrations bringing third-party review apps into the Shopify ecosystem: introducing a public spec for storing and submitting reviews in Shopify's metaobjects system, adding new types, and coordinating with partners and internal stakeholders to smoothly onboard multiple partners and synchronise hundreds of millions of product reviews between their apps and the Shop app in both directions"
+      - "Owning the sunset of the Product Reviews Shopify app, beyond what my team expected of me: putting it into maintenance mode, keeping it running through BFCM with scaling and monitoring, and acting as its sole owner until it was shut down"
+      - "Leading the engineering of localised payment methods for Shop Pay as part of its European expansion, moving beyond credit cards"
+      - "Scaling high-traffic systems with caching, database sharding and indexing, background jobs, rate limiting, kill switches and circuit breakers"
+      - "Contributing to a migration from Vitess to YugabyteDB covering billions of records across hundreds of tables, including owning my team's set of tables for part of the migration"
+      - "Event-driven systems between Shopify's core platform and Shop using Kafka, webhooks and gRPC, and integrations with third-party pub/sub systems"
+      - "Agentic pipelines to generate content and organise products within the app, built on asynchronous data pipelines for LLM workflows with Apache Airflow and BigQuery"
+      - "Leading Black Friday Cyber Monday (BFCM) preparations for the Reviews, Growth and Tracking teams over five seasons: load testing and scaling resources, resiliency matrices and game days, dashboards and on-call playbooks, coordinated with Shop's BFCM owner"
+      - "Growth experiments to improve Shop Pay user conversion at checkout, including auto opt-in, alongside localisation fixes for address and phone number recognition"
+      - "Tracking features within the app, and growth experiments on cart and checkout"
   - role: Senior Full-Stack Developer
     company: Analog Republic
     location: Remote
