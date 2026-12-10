@@ -123,20 +123,6 @@
     <script src="{{ relURL . }}"></script>
   {{ end }}
 
-  <script>
-    // Netlify Identity invite and recovery emails link here with a token in the hash. Only then
-    // load the widget, which finishes signing in and sends the editor on to the CMS.
-    if (/(invite|recovery|confirmation|email_change)_token=|access_token=/.test(location.hash)) {
-      var identity = document.createElement("script");
-      identity.src = "https://identity.netlify.com/v1/netlify-identity-widget.js";
-      identity.onload = function() {
-        window.netlifyIdentity.on("login", function() {
-          document.location.href = "/admin/";
-        });
-      };
-      document.head.appendChild(identity);
-    }
-  </script>
 </body>
 
 </html>
