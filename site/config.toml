@@ -19,12 +19,15 @@ disableKinds = ["rss", "taxonomy", "term"]
     guessSyntax = true
     hl_Lines = ""
     lineNoStart = 1
-    lineNos = true
+    lineNos = false
     lineNumbersInTable = true
-    noClasses = true
-    style = "dracula"
+    noClasses = false
     tabWidth = 4
 
 # Netlify build variables read in layouts/baseof.html
 [security.funcs]
   getenv = ['^HUGO_', '^CI$', '^CONTEXT$', '^URL$', '^DEPLOY_PRIME_URL$']
+
+  # Posts can mix in raw HTML for art direction
+  [markup.goldmark.renderer]
+    unsafe = true

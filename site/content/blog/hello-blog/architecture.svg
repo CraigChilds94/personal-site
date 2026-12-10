@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Example architecture</title>
+  <desc id="arch-desc">A browser calls the edge over HTTPS, which forwards API requests to a Go API. The API reads through a Redis cache, stores data in Postgres and hands slow work to a job queue.</desc>
+  <defs>
+    <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="dg-arrow" d="M0 0 10 5 0 10z"/>
+    </marker>
+  </defs>
+
+  <g text-anchor="middle">
+    <g class="dg-node"><rect x="10" y="130" width="130" height="70" rx="14"/><text class="dg-title" x="75" y="161">Browser</text><text class="dg-label" x="75" y="181">the reader</text></g>
+    <g class="dg-node"><rect x="195" y="130" width="140" height="70" rx="14"/><text class="dg-title" x="265" y="161">Edge</text><text class="dg-label" x="265" y="181">CDN, static pages</text></g>
+    <g class="dg-node is-accent"><rect x="390" y="130" width="150" height="70" rx="14"/><text class="dg-title" x="465" y="161">Go API</text><text class="dg-label" x="465" y="181">stateless, ×3</text></g>
+    <g class="dg-node"><rect x="610" y="20" width="180" height="70" rx="14"/><text class="dg-title" x="700" y="51">Redis</text><text class="dg-label" x="700" y="71">read-through cache</text></g>
+    <g class="dg-node"><rect x="610" y="130" width="180" height="70" rx="14"/><text class="dg-title" x="700" y="161">Postgres</text><text class="dg-label" x="700" y="181">source of truth</text></g>
+    <g class="dg-node"><rect x="610" y="240" width="180" height="70" rx="14"/><text class="dg-title" x="700" y="271">Job queue</text><text class="dg-label" x="700" y="291">emails, image resizing</text></g>
+
+    <text class="dg-label" x="167" y="155">HTTPS</text>
+    <text class="dg-label" x="362" y="155">/api/*</text>
+  </g>
+
+  <g marker-end="url(#arch-arrow)">
+    <path class="dg-edge" d="M140 165H193"/>
+    <path class="dg-edge" d="M335 165H388"/>
+    <path class="dg-edge" d="M540 155C575 155 575 55 608 55"/>
+    <path class="dg-edge" d="M540 165H608"/>
+    <path class="dg-edge" d="M540 175C575 175 575 275 608 275"/>
+  </g>
+</svg>

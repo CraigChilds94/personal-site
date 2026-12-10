@@ -80,6 +80,8 @@
   {{ with $stylesheet.css }}
     <link href="{{ relURL . }}" rel="stylesheet">
   {{ end }}
+  {{- /* Pages add their own styles after the site's, so theirs win: see blog/page.html */}}
+  {{ block "head" . }}{{ end }}
 
   <script>
     !function(g,s,q,r,d){r=g[r]=g[r]||function(){(r.q=r.q||[]).push(

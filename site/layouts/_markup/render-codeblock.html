@@ -1,0 +1,9 @@
+{{- /* Fenced code, framed like the terminal panels. ```go {title="main.go"} names the file;
+       otherwise the bar shows the language. Highlighting colours: src/css/components/highlight.css */ -}}
+{{- $label := .Attributes.title | default .Type -}}
+<figure class="code-block">
+  {{- with $label }}
+  <figcaption class="tm-bar"><span class="tm-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="tm-title">{{ . }}</span></figcaption>
+  {{- end }}
+  {{ (transform.HighlightCodeBlock .).Wrapped }}
+</figure>

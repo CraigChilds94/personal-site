@@ -1,0 +1,11 @@
+{{- /* An SVG diagram from the post's bundle, inlined so it can use the site's colours:
+       {{< diagram src="architecture.svg" caption="..." >}}. Style it with the .dg-* classes in
+       src/css/components/post.css; wide diagrams scroll sideways on small screens. */ -}}
+{{- with .Page.Resources.Get (.Get "src") -}}
+<figure class="diagram">
+  <div class="diagram-scroll">{{ .Content | safeHTML }}</div>
+  {{- with $.Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+  {{- errorf "diagram: %q not found beside %s" (.Get "src") .Page.File.Path -}}
+{{- end -}}

@@ -1,0 +1,198 @@
+/*
+ * On-site posts (layouts/blog/page.html): a readable column, with figures, video and code
+ * allowed to run wider. A post's own style.css loads after this and can override any of it.
+ */
+@layer components {
+  .post-body {
+    --post-measure: 42rem;
+    @apply text-base text-fg-muted sm:text-lg;
+    line-height: 1.75;
+  }
+
+  .post-body > * {
+    max-width: var(--post-measure);
+  }
+
+  .post-body > :is(figure, .code-block, video, iframe, div:has(> iframe), table, .diagram) {
+    max-width: 56rem;
+  }
+
+  .post-body > * + * {
+    margin-top: 1.25em;
+  }
+
+  .post-body :is(h2, h3, h4) {
+    @apply font-bold tracking-tight text-fg;
+    margin-top: 2.25em;
+    line-height: 1.2;
+  }
+
+  .post-body h2 { @apply text-2xl sm:text-3xl; }
+  .post-body h3 { @apply text-xl sm:text-2xl; }
+  .post-body h4 { @apply text-lg; }
+
+  .post-body strong { @apply font-semibold text-fg; }
+
+  .post-body a {
+    @apply text-fg underline decoration-accent underline-offset-4 transition-colors;
+  }
+
+  .post-body a:hover { @apply text-accent; }
+
+  .post-body :is(ul, ol) { padding-left: 1.25em; }
+  .post-body ul { list-style: disc; }
+  .post-body ol { list-style: decimal; }
+  .post-body li + li { margin-top: 0.4em; }
+  .post-body li::marker { color: var(--color-accent); }
+
+  .post-body blockquote {
+    @apply border-l-2 border-accent pl-5 text-lg font-medium leading-snug text-fg sm:text-xl;
+  }
+
+  .post-body hr {
+    @apply my-12 border-line;
+  }
+
+  .post-body :not(pre) > code {
+    @apply rounded-md border border-line bg-ink-raised px-1.5 py-0.5 font-mono text-[0.85em] text-fg;
+  }
+
+  .post-body img,
+  .post-body video {
+    @apply w-full rounded-2xl border border-line;
+    height: auto;
+  }
+
+  .post-body figure { margin-block: 2.5em; }
+
+  .post-body figcaption:not(.tm-bar) {
+    @apply mt-3 text-sm text-fg-subtle;
+  }
+
+  .post-body iframe {
+    @apply rounded-2xl border border-line;
+  }
+
+  .post-body table { @apply w-full text-sm; }
+  .post-body :is(th, td) { @apply border-b border-line py-2 pr-4 text-left; }
+  .post-body th { @apply font-semibold text-fg; }
+}
+
+/*
+ * Hero image (front matter `hero`): full width behind the title, fading to the page background
+ * so the text below sits on plain colour. Uses --color-ink, so a post's theme or style.css can
+ * recolour the fade along with the page.
+ *
+ * Motion: the image settles in from a slight zoom on load, then drifts down slower than the
+ * page as it scrolls (motion.js sets --hero-scroll on [data-hero], 0 at the top, 1 once the
+ * hero has gone). With reduced motion neither happens.
+ */
+@layer components {
+  .post-hero-image {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .post-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    translate: 0 calc(var(--hero-scroll, 0) * 35%);
+    opacity: calc(1 - var(--hero-scroll, 0) * 0.6);
+    will-change: translate;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .post-hero-image img {
+      animation: post-hero-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+  }
+
+  @keyframes post-hero-in {
+    from {
+      scale: 1.08;
+      opacity: 0;
+    }
+  }
+
+  .post-hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 35%, transparent), transparent 30%),
+      linear-gradient(to bottom, transparent 20%, color-mix(in srgb, var(--color-ink) 75%, transparent) 60%, var(--color-ink));
+  }
+
+  /* Push the title down into the fade, over the image, while keeping it above the fold */
+  .post-has-hero .post-hero {
+    padding-top: clamp(7rem, 22vh, 10rem);
+
+    @variant md {
+      padding-top: clamp(10rem, 30vh, 18rem);
+    }
+  }
+}
+
+/*
+ * Diagrams ({{< diagram >}}): inline SVG drawn with these classes, so they pick up the page's
+ * palette. .dg-node is a box (add .is-accent to highlight one), .dg-title / .dg-label its text,
+ * .dg-edge an arrow; edges carry a slow dashed flow unless motion is reduced.
+ */
+@layer components {
+  .diagram-scroll {
+    @apply overflow-x-auto rounded-2xl border border-line bg-ink-surface p-4 sm:p-6;
+  }
+
+  .diagram svg {
+    display: block;
+    width: 100%;
+    min-width: 40rem;
+    height: auto;
+  }
+
+  .dg-node rect {
+    fill: var(--color-ink-raised);
+    stroke: var(--color-line);
+    stroke-width: 1.5;
+  }
+
+  .dg-node.is-accent rect {
+    fill: color-mix(in srgb, var(--color-accent) 10%, var(--color-ink-raised));
+    stroke: var(--color-accent);
+  }
+
+  .dg-title {
+    fill: var(--color-fg);
+    font: 600 15px var(--font-sans);
+  }
+
+  .dg-label {
+    fill: var(--color-fg-subtle);
+    font: 12px var(--font-sans);
+  }
+
+  .dg-edge {
+    fill: none;
+    stroke: var(--color-fg-subtle);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+  }
+
+  .dg-arrow {
+    fill: var(--color-fg-subtle);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dg-edge {
+      animation: dg-flow 1.2s linear infinite;
+    }
+  }
+
+  @keyframes dg-flow {
+    to {
+      stroke-dashoffset: -9;
+    }
+  }
+}

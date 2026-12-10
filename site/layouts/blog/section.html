@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <div id="top" class="animate__animated animate__fadeIn">
+    {{ partial "header.html" . }}
+    <main>
+    <section class="section pt-24 md:pt-32">
+      <p class="eyebrow">Writing</p>
+      <h1 class="section-heading mb-12">I write stuff <span class="text-accent">sometimes</span></h1>
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {{ range .Pages }}
+          <li>{{ partial "post-card.html" . }}</li>
+        {{ end }}
+      </ul>
+    </section>
+    </main>
+    {{ partial "footer.html" . }}
+  </div>
+{{ end }}

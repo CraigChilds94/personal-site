@@ -1,0 +1,16 @@
+{{- /* One post in a list. Posts with `link` live elsewhere (Medium) and open in a new tab */ -}}
+<a href="{{ .Params.link | default .RelPermalink }}"{{ with .Params.link }} rel="noopener noreferrer" target="_blank"{{ end }} class="card card-glow flex flex-col">
+  <div class="flex flex-wrap gap-2">
+    {{ range .Params.tags }}<span class="chip">{{ . }}</span>{{ end }}
+  </div>
+  <h3 class="card-title mt-6">{{ .Title }}</h3>
+  <p class="mt-3 grow leading-relaxed text-fg-muted">{{ .Description }}</p>
+  <p class="mt-6 flex items-center gap-2 text-sm text-fg-subtle">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+    {{- with .Params.link }}
+    <span aria-hidden="true">·</span> Medium
+    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="h-3.5 w-3.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+    <span class="sr-only">(opens in a new tab)</span>
+    {{- end }}
+  </p>
+</a>

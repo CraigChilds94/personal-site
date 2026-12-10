@@ -1,23 +1,50 @@
+/*
+ * Fenced code (layouts/_markup/render-codeblock.html), framed like the terminal panels and
+ * coloured from the same tokens: keywords take the accent, strings and names the terminal's
+ * amber and blue. Chroma emits the short class names below.
+ */
 @layer components {
-  .highlight {
+  .code-block {
     @apply my-8;
-    @apply text-xs;
-
-    @variant sm {
-      @apply text-base;
-    }
-
-    div {
-      @apply rounded-sm;
-      @apply shadow-md;
-
-      padding: 1rem;
-
-      table {
-        td:first-of-type {
-          padding-right: 10px !important;
-        }
-      }
-    }
   }
+
+  .code-block .highlight pre {
+    @apply overflow-x-auto font-mono text-[0.8rem] leading-relaxed text-fg sm:text-[0.85rem];
+    margin: 0;
+    padding: 1.1rem 1.25rem 1.3rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--tl-radius, 0.875rem);
+    background:
+      radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 60%),
+      color-mix(in srgb, var(--color-ink) 82%, black);
+  }
+
+  .code-block .tm-bar + .highlight pre {
+    border-radius: 0 0 var(--tl-radius, 0.875rem) var(--tl-radius, 0.875rem);
+  }
+
+  .code-block .tm-bar {
+    padding-right: 1rem;
+  }
+
+  .highlight {
+    --hl-key: var(--color-accent);
+    --hl-name: #8ab4ff;
+    --hl-str: #e6b86a;
+    --hl-num: #c9a2ff;
+    --hl-comment: var(--color-fg-subtle);
+  }
+
+  .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .nt, .ow) { color: var(--hl-key); }
+  .highlight .kt { color: var(--hl-key); font-style: italic; }
+  .highlight :is(.nf, .fm, .nb, .bp, .nc, .nn, .na, .nd, .nx) { color: var(--hl-name); }
+  .highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .dl, .sd, .sh, .si, .sx, .sr, .ss, .se) { color: var(--hl-str); }
+  .highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il) { color: var(--hl-num); }
+  .highlight :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: var(--hl-comment); font-style: italic; }
+  .highlight :is(.o, .p) { color: var(--color-fg-muted); }
+  .highlight .gi { color: var(--color-accent); }
+  .highlight .gd { color: #ff8a8a; }
+  .highlight .err { color: #ff8a8a; }
+  .highlight .hl { display: block; background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+  .highlight :is(.ln, .lnt) { margin-right: 1rem; color: var(--color-fg-subtle); user-select: none; }
 }

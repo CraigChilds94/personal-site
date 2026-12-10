@@ -1,0 +1,54 @@
+{{- /* An on-site post. A post written as a page bundle (blog/<slug>/index.md) can art-direct
+       itself, Visual Idiot style: a style.css beside index.md is inlined after the site's CSS.
+       `theme` and `font` work as on the experience pages. */ -}}
+{{ define "head" }}
+  {{- with .Resources.Get "style.css" }}
+  <style>{{ .Content | safeCSS }}</style>
+  {{- end }}
+{{ end }}
+
+{{ define "main" }}
+<div id="top" class="post{{ with .Params.theme }} theme-{{ . }}{{ end }} animate__animated animate__fadeIn" data-post="{{ .File.ContentBaseName }}">
+  {{ partial "header.html" . }}
+  <main>
+    <article>
+      {{- /* `hero` is an image in the post's bundle, or a path like /media/...; it sits behind the
+             title and fades into the page background */ -}}
+      {{- $hero := .Params.hero -}}
+      {{- with and $hero (.Resources.Get $hero) }}{{ $hero = .RelPermalink }}{{ end }}
+      <div class="relative{{ if $hero }} post-has-hero{{ end }}"{{ if $hero }} data-hero{{ end }}>
+      {{- with $hero }}
+      <div class="post-hero-image" aria-hidden="true"><img src="{{ . }}" alt="" fetchpriority="high"></div>
+      {{- end }}
+      <header class="post-hero section relative pb-0 md:pb-0{{ if not $hero }} pt-16 md:pt-24{{ end }}">
+        <a class="link-arrow" href="/blog/">
+          <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+          All articles
+        </a>
+        <div class="mt-10 flex flex-wrap items-center gap-2">
+          {{ range .Params.tags }}<span class="chip">{{ . }}</span>{{ end }}
+        </div>
+        <h1 class="mt-6 max-w-4xl text-4xl font-bold leading-[1.1] tracking-tight text-fg sm:text-6xl sm:leading-[1.05]">{{ .Title }}</h1>
+        {{ with .Description }}<p class="lede mt-6 sm:text-lg">{{ . }}</p>{{ end }}
+        <p class="mt-6 text-sm text-fg-subtle">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+          <span aria-hidden="true">·</span> {{ .ReadingTime }} min read
+        </p>
+      </header>
+      </div>
+
+      <div class="post-body section pt-12 md:pt-16">
+        {{ .Content }}
+      </div>
+    </article>
+
+    <section class="section border-t border-line">
+      <div class="flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/blog/">More articles</a>
+        <a class="btn btn-secondary" href="/">Back home</a>
+      </div>
+    </section>
+  </main>
+  {{ partial "footer.html" . }}
+</div>
+{{ end }}

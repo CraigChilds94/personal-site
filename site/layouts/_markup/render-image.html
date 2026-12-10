@@ -1,0 +1,5 @@
+{{- /* Resolve images in the post's bundle to full paths: the site's <base href="/"> would
+       otherwise point a bare "photo.jpg" at the site root */ -}}
+{{- $src := .Destination -}}
+{{- with .Page.Resources.Get .Destination }}{{ $src = .RelPermalink }}{{ end -}}
+<img src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
