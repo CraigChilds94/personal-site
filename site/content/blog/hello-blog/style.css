@@ -1,0 +1,11 @@
+/* This post's art direction. Loaded after the site's CSS, only on this page. */
+[data-post="hello-blog"] {
+  --color-accent: #ffb86b;
+}
+
+[data-post="hello-blog"] h1,
+[data-post="hello-blog"] .post-body h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

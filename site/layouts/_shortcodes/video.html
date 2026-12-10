@@ -1,0 +1,8 @@
+{{- /* Self-hosted video: {{< video src="demo.mp4" caption="..." >}}. A path without a slash is
+       looked up in the post's bundle. For YouTube or Vimeo use Hugo's own youtube / vimeo shortcodes. */ -}}
+{{- $src := .Get "src" -}}
+{{- with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end -}}
+<figure>
+  <video src="{{ $src }}" controls playsinline preload="metadata"{{ with .Get "poster" }} poster="{{ . }}"{{ end }}{{ if .Get "loop" }} autoplay loop muted{{ end }}></video>
+  {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
