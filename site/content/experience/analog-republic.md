@@ -7,7 +7,7 @@
 # isn't on any of those, so it only says what your notes say. Chapters follow the journey in your notes rather than
 # exact dates. To put a project on the overview bar, give it a `date` (see archetypes/experience.md for every field).
 title: "Senior Full-Stack Developer at Analog Republic"
-description: "More than five years at Analog Republic, growing from mid-level to senior engineer and modernising the team's tooling, across work for bands, sports teams, research studies and luxury brands."
+description: "Five years at Analog Republic, growing from mid-level to senior engineer and modernising the team's tooling for bands, sports teams and luxury brands."
 draft: false
 theme: analog-republic
 font: "Inter+Tight:wght@400;500;600;700"

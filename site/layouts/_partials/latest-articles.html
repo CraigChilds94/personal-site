@@ -1,15 +1,15 @@
 <section class="section" data-reveal>
   <div class="mb-12 flex flex-wrap items-end justify-between gap-4">
     <div>
-      <p class="eyebrow">Writing</p>
+      <p class="eyebrow">Articles</p>
       <h2 class="section-heading">I write stuff <span class="text-accent">sometimes</span></h2>
     </div>
-    <a class="link-arrow" href="/blog/">All articles
+    <a class="link-arrow" href="/articles/">All articles
       <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
     </a>
   </div>
   <ul class="grid gap-6 lg:grid-cols-3">
-    {{ range first 3 (where site.RegularPages "Section" "blog") }}
+    {{ range first 3 (where site.RegularPages "Section" "articles") }}
       <li>{{ partial "post-card.html" . }}</li>
     {{ end }}
   </ul>

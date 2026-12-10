@@ -1,4 +1,4 @@
-{{- /* An on-site post. A post written as a page bundle (blog/<slug>/index.md) can art-direct
+{{- /* An on-site post. A post written as a page bundle (articles/<slug>/index.md) can art-direct
        itself, Visual Idiot style: a style.css beside index.md is inlined after the site's CSS.
        `theme` and `font` work as on the experience pages. */ -}}
 {{ define "head" }}
@@ -21,7 +21,7 @@
       <div class="post-hero-image" aria-hidden="true"><img src="{{ . }}" alt="" fetchpriority="high"></div>
       {{- end }}
       <header class="post-hero section relative pb-0 md:pb-0{{ if not $hero }} pt-16 md:pt-24{{ end }}">
-        <a class="link-arrow" href="/blog/">
+        <a class="link-arrow" href="/articles/">
           <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
           All articles
         </a>
@@ -44,7 +44,7 @@
 
     <section class="section border-t border-line">
       <div class="flex flex-wrap gap-3">
-        <a class="btn btn-primary" href="/blog/">More articles</a>
+        <a class="btn btn-primary" href="/articles/">More articles</a>
         <a class="btn btn-secondary" href="/">Back home</a>
       </div>
     </section>

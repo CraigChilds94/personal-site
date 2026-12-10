@@ -1,0 +1,18 @@
+{{- /* schema.org BlogPosting for an on-site article, tied to the Person on the home page */ -}}
+{{- $page := .page -}}
+{{- $url := site.Params.Url -}}
+{{- $article := dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "headline" $page.Title
+  "description" $page.Description
+  "datePublished" ($page.Date.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "url" (printf "%s%s" $url $page.RelPermalink)
+  "mainEntityOfPage" (printf "%s%s" $url $page.RelPermalink)
+  "image" .image
+  "inLanguage" "en-GB"
+  "keywords" (delimit ($page.Params.tags | default slice) ", ")
+  "author" (dict "@type" "Person" "@id" (printf "%s/#person" $url) "name" site.Params.Author "url" (printf "%s/" $url))
+-}}
+<script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>

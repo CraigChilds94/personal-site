@@ -3,8 +3,8 @@ backend:
   branch: master
 media_folder: "site/static/media"
 public_folder: "/media"
-site_url: "https://craigchilds.dev"
-display_url: "https://craigchilds.dev"
+site_url: "https://craigchilds.me"
+display_url: "https://craigchilds.me"
 collections:
   - label: "Pages"
     name: "pages"
